@@ -1,0 +1,5 @@
+- [x] Replace old 'Set form' section with new code in TPMDashboard.vue
+- [x] Update template to use new variable names
+- [x] Update saveSetForm function to use new variable names
+- [x] Update saveSetForm with new payload and fetch logic
+- [x] Test the changes (user can run npm run dev in client to verify)

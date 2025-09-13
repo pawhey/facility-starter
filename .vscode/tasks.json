@@ -1,0 +1,30 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "AI Verify Active File",
+      "type": "shell",
+      "command": "node",
+      "args": [
+        "tools/verify_file.mjs",
+        "${file}"
+      ],
+      "options": {
+        "cwd": "${workspaceFolder}"
+      },
+      "problemMatcher": []
+    },
+    {
+      "label": "AI Verify Staged Diff",
+      "type": "shell",
+      "command": "node",
+      "args": [
+        "tools/verify_diff.mjs"
+      ],
+      "options": {
+        "cwd": "${workspaceFolder}"
+      },
+      "problemMatcher": []
+    }
+  ]
+}

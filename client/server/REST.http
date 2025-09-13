@@ -1,0 +1,86 @@
+### Health
+GET http://localhost:3000/health
+
+### List forms
+GET http://localhost:3000/api/forms
+
+### Create/Update form
+POST http://localhost:3000/api/forms
+Content-Type: application/json
+
+{
+  "name": "Daily Check Compressor",
+  "description": "Form harian untuk kompresor",
+  "fields": [
+    { "label": "Tekanan", "type": "number", "unit": "bar", "min": 5, "max": 8, "required": true },
+    { "label": "Suhu", "type": "number", "unit": "°C" },
+    { "label": "Kebocoran", "type": "boolean" },
+    { "label": "Catatan", "type": "textarea" }
+  ]
+}
+
+### Get form detail
+GET http://localhost:3000/api/forms/1
+
+### Submit values
+POST http://localhost:3000/api/forms/1/submit
+Content-Type: application/json
+
+{
+  "submitted_by": "Operator A",
+  "note": "Shift pagi",
+  "values": {
+    "tekanan": 7.3,
+    "suhu": 31,
+    "kebocoran": false,
+    "catatan": "aman"
+  }
+}
+
+### List submissions (range)
+GET http://localhost:3000/api/forms/1/submissions?from=2025-09-01&to=2025-09-08
+
+### Export Excel
+GET http://localhost:3000/api/forms/1/export.xlsx?from=2025-09-01&to=2025-09-08
+### Health
+GET http://localhost:3000/health
+
+### List forms
+GET http://localhost:3000/api/forms
+
+### Create/update form
+POST http://localhost:3000/api/forms
+Content-Type: application/json
+
+{
+  "name": "Demo Unit A",
+  "description": "Uji harian",
+  "fields": [
+    { "label": "Tekanan Oli", "type": "number", "unit": "bar", "min": 2, "max": 6 },
+    { "label": "Kebocoran", "type": "boolean" },
+    { "label": "Catatan Tambahan", "type": "textarea" }
+  ]
+}
+
+### Get form detail
+GET http://localhost:3000/api/forms/1
+
+### Submit values
+POST http://localhost:3000/api/forms/1/submit
+Content-Type: application/json
+
+{
+  "submitted_by": "Operator 1",
+  "note": "Semua OK",
+  "values": {
+    "tekanan_oli": 4.5,
+    "kebocoran": false,
+    "catatan_tambahan": "-"
+  }
+}
+
+### List submissions (today)
+GET http://localhost:3000/api/forms/1/submissions?from={{$datetime iso8601}}&to={{$datetime iso8601}}
+
+### Export Excel (today)
+GET http://localhost:3000/api/forms/1/export.xlsx?from={{$datetime iso8601}}&to={{$datetime iso8601}}
